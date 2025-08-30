@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark theme setup */
+@layer base {
+  html {
+    @apply bg-dark-bg;
+  }
+
+  body {
+    @apply bg-dark-bg text-white;
+  }
+}
+
+/* Ensure proper color definitions for dark theme */
+@layer utilities {
+  .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
+  .bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
+  .bg-white\/25 { background-color: rgba(255, 255, 255, 0.25); }
+  .bg-white\/40 { background-color: rgba(255, 255, 255, 0.4); }
+  .bg-white\/50 { background-color: rgba(255, 255, 255, 0.5); }
+  .bg-white\/60 { background-color: rgba(255, 255, 255, 0.6); }
+  .bg-white\/70 { background-color: rgba(255, 255, 255, 0.7); }
+  .bg-white\/75 { background-color: rgba(255, 255, 255, 0.75); }
+  .bg-white\/80 { background-color: rgba(255, 255, 255, 0.8); }
+
+  .text-white\/25 { color: rgba(255, 255, 255, 0.25); }
+  .text-white\/35 { color: rgba(255, 255, 255, 0.35); }
+  .text-white\/40 { color: rgba(255, 255, 255, 0.4); }
+  .text-white\/45 { color: rgba(255, 255, 255, 0.45); }
+  .text-white\/50 { color: rgba(255, 255, 255, 0.5); }
+  .text-white\/55 { color: rgba(255, 255, 255, 0.55); }
+  .text-white\/60 { color: rgba(255, 255, 255, 0.6); }
+  .text-white\/65 { color: rgba(255, 255, 255, 0.65); }
+  .text-white\/70 { color: rgba(255, 255, 255, 0.7); }
+  .text-white\/75 { color: rgba(255, 255, 255, 0.75); }
+  .text-white\/80 { color: rgba(255, 255, 255, 0.8); }
+  .text-white\/85 { color: rgba(255, 255, 255, 0.85); }
+
+  .border-white\/10 { border-color: rgba(255, 255, 255, 0.1); }
+
+  .ring-white\/10 { --tw-ring-color: rgba(255, 255, 255, 0.1); }
+  .ring-white\/40 { --tw-ring-color: rgba(255, 255, 255, 0.4); }
+
+  /* Custom dark theme utilities */
+  .dark-glass {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10 shadow-xl;
+  }
+
+  .dark-glass-hover {
+    @apply hover:bg-white/10 transition-colors;
+  }
+
+  .dark-text-primary {
+    @apply text-white;
+  }
+
+  .dark-text-secondary {
+    @apply text-white/70;
+  }
+
+  .dark-text-muted {
+    @apply text-white/50;
+  }
+
+  .dark-border {
+    @apply border-white/10;
+  }
+
+  .dark-ring {
+    @apply ring-1 ring-white/10;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Focus styles */
+.focus\:ring-2:focus {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+
+/* Animation utilities */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(140, 120, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(140, 120, 255, 0.6);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
